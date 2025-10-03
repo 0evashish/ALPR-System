@@ -1,0 +1,60 @@
+# General
+**/__pycache__/
+**/intermediate_detection_files/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# AI - Model files
+*.pt
+*.pth
+*.h5
+*.pkl
+*.joblib
+*.ckpt
+*.bin
+*.onnx
+*.safetensors
+ai/*.pt
+ai/resources/*.pt
+ai/yolov8*.pt
+ai/cropped_box_for_tesseract_*.jpg
+
+# AI - Dataset files
+*.zip
+ai/resources/*.zip
+ai/resources/andrewmvd_dataset*
+ai/resources/aslanahmedov_dataset*
+ai/training_data/
+ai/training_data_preprocessed/
+ai/runs/
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.MOV
+*.mkv
+readme/showcase.mp4
+server/test.mp4
+server/testf.MOV
+
+# Database files
+*.mdf
+*.ldf
+db/data/
+db/log/
+db/secrets/
+
+# Server
+server/*.pt
+server/.env
+server/results/
+
+# Client - Rust build artifacts
+client/target/
+client/Cargo.lock
+*.rlib
+*.rmeta
+*.exe
+*.pdb

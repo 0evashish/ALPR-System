@@ -1,0 +1,8 @@
+1.go into /ai
+2.execute this on bash PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512 (on Windows)
+3.RUN python prepare.py (now prepare your datasets)
+4.open this file train.py and configure which pre-trained model you want to use. IN VSCODE and change batches epochs according to what you get best results with.
+5.python train.py
+
+
+

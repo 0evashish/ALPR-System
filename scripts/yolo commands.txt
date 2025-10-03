@@ -1,0 +1,33 @@
+#model loading
+inside ./ai/resources
+
+cat yolov8m_* > yolov8m.pt
+cat yolov8l_* > yolov8l.pt
+cat yolov8x_* > yolov8x.pt
+cat andrewmvd_dataset_* > andrewmvd_dataset.zip
+cat aslanahmedov_dataset_* > aslanahmedov_dataset.zip
+cat tdiblik_lp_finetuned_yolov8m_* > tdiblik_lp_finetuned_yolov8m.pt
+cat tdiblik_lp_finetuned_yolov8l_* > tdiblik_lp_finetuned_yolov8l.pt
+cat tdiblik_lp_finetuned_yolov8x_* > tdiblik_lp_finetuned_yolov8x.pt
+cp yolov8*.pt ..
+
+
+This Git Bash command is performing a series of operations related to files in the directory `./ai/resources`.
+
+1. `cat yolov8m_* > yolov8m.pt`: It concatenates all files in the directory that match the pattern `yolov8m_*` and redirects the output to a file named `yolov8m.pt`.
+
+2. `cat yolov8l_* > yolov8l.pt`: Similarly, it concatenates all files in the directory that match the pattern `yolov8l_*` and redirects the output to a file named `yolov8l.pt`.
+
+3. `cat yolov8x_* > yolov8x.pt`: Again, it concatenates all files in the directory that match the pattern `yolov8x_*` and redirects the output to a file named `yolov8x.pt`.
+
+4. `cat andrewmvd_dataset_* > andrewmvd_dataset.zip`: It concatenates all files in the directory that match the pattern `andrewmvd_dataset_*` and redirects the output to a file named `andrewmvd_dataset.zip`.
+
+5. `cat aslanahmedov_dataset_* > aslanahmedov_dataset.zip`: Similarly, it concatenates all files in the directory that match the pattern `aslanahmedov_dataset_*` and redirects the output to a file named `aslanahmedov_dataset.zip`.
+
+6. `cat tdiblik_lp_finetuned_yolov8m_* > tdiblik_lp_finetuned_yolov8m.pt`: It concatenates all files in the directory that match the pattern `tdiblik_lp_finetuned_yolov8m_*` and redirects the output to a file named `tdiblik_lp_finetuned_yolov8m.pt`.
+
+7. `cat tdiblik_lp_finetuned_yolov8l_* > tdiblik_lp_finetuned_yolov8l.pt`: Similarly, it concatenates all files in the directory that match the pattern `tdiblik_lp_finetuned_yolov8l_*` and redirects the output to a file named `tdiblik_lp_finetuned_yolov8l.pt`.
+
+8. `cat tdiblik_lp_finetuned_yolov8x_* > tdiblik_lp_finetuned_yolov8x.pt`: It concatenates all files in the directory that match the pattern `tdiblik_lp_finetuned_yolov8x_*` and redirects the output to a file named `tdiblik_lp_finetuned_yolov8x.pt`.
+
+9. `cp yolov8*.pt ..`: It copies all files in the directory that match the pattern `yolov8*.pt` to the parent directory (`..`). This command assumes that there are files matching this pattern in the current directory.

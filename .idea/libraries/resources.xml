@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="resources">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/ai/resources/andrewmvd_dataset.zip!/" />
+      <root url="jar://$PROJECT_DIR$/ai/resources/aslanahmedov_dataset.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

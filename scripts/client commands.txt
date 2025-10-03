@@ -1,0 +1,4 @@
+# client loading
+1.Go into ./client
+2.Make sure variable WEBSOCKET_URL is set up correctly inside ./client/src/main.rs based on your server's .env 
+3.Run cargo r

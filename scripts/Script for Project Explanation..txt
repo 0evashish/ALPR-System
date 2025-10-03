@@ -1,0 +1,130 @@
+#SCRIPT.
+
+Initially what we did was 
+
+A.install pytorch
+(Which is an Open source ML based framework for building deep learning models)
+
+B.then proceed to install tesseract
+(Tesseract is an open-source OCR Engine that extracts printed or written text from images. It was originally developed by Hewlett-Packard, and development was later taken over by Google.)
+# How does it work?
+a.API request – you can send API requests from your solution to the Tesseract OCR engine afer API integration and Connection Establishment
+b.Input Image – With an API request, you can send in your input image for text extraction. 
+c.Image pre-processing – ensure that the image quality is as high as possible to achieve accurate data extraction results.
+d.Data Extraction – engine processes the input image and extracts the data.
+e.Text conversion – converted into a desired format that Tesseract supports, including PDF, plain text, HTML, TSV, and XML. 
+f.API response back – Once the output is ready, your solution will get an API response back with the finalized output. 
+
+C.after that you need to install proper versions of the dependencies
+
+the project is divided into three main parts 
+
+1.first part is dedicated to YOLO V8 fine tuning here you can train your own version of YOLO V8 to recognize license plates 
+ 
+But we will be using the I trained before and I'll be loading this with the following command.
+
+This Git Bash command is performing a series of operations related to files in the directory `./ai/resources`.
+1.1. `cat yolov8m_* > yolov8m.pt`: It concatenates all files in the directory that match the pattern `yolov8m_*` and redirects the output to a file named `yolov8m.pt`.
+1.2. `cat yolov8l_* > yolov8l.pt`: Similarly, it concatenates all files in the directory that match the pattern `yolov8l_*` and redirects the output to a file named `yolov8l.pt`.
+1.3. `cat yolov8x_* > yolov8x.pt`: Again, it concatenates all files in the directory that match the pattern `yolov8x_*` and redirects the output to a file named `yolov8x.pt`.
+1.4. `cat andrewmvd_dataset_* > andrewmvd_dataset.zip`: It concatenates all files in the directory that match the pattern `andrewmvd_dataset_*` and redirects the output to a file named `andrewmvd_dataset.zip`.
+1.5. `cat aslanahmedov_dataset_* > aslanahmedov_dataset.zip`: Similarly, it concatenates all files in the directory that match the pattern `aslanahmedov_dataset_*` and redirects the output to a file named `aslanahmedov_dataset.zip`.
+1.6. `cat tdiblik_lp_finetuned_yolov8m_* > tdiblik_lp_finetuned_yolov8m.pt`: It concatenates all files in the directory that match the pattern `tdiblik_lp_finetuned_yolov8m_*` and redirects the output to a file named `tdiblik_lp_finetuned_yolov8m.pt`.
+1.7. `cat tdiblik_lp_finetuned_yolov8l_* > tdiblik_lp_finetuned_yolov8l.pt`: Similarly, it concatenates all files in the directory that match the pattern `tdiblik_lp_finetuned_yolov8l_*` and redirects the output to a file named `tdiblik_lp_finetuned_yolov8l.pt`.
+1.8. `cat tdiblik_lp_finetuned_yolov8x_* > tdiblik_lp_finetuned_yolov8x.pt`: It concatenates all files in the directory that match the pattern `tdiblik_lp_finetuned_yolov8x_*` and redirects the output to a file named `tdiblik_lp_finetuned_yolov8x.pt`.
+1.9. `cp yolov8*.pt ..`: It copies all files in the directory that match the pattern `yolov8*.pt` to the parent directory (`..`). This command assumes that there are files matching this pattern in the current directory.
+
+2. the second part consists of the websocket and matching server This Server is responsible for monitoring the
+
+IP camera reading the license plates and then forwarding that information to a client
+#Start the websocket and matching server
+0.0 Go into ./server
+0.5 Copy .env.development to .env
+# creating the docker container 
+
+Explaination of docker commands 
+This script performs several actions in the context of a Docker container running Microsoft SQL Server 2022:
+
+2.1. **Copying `.env` file**: It copies the `.env.development` file to `.env`. This likely contains environment variables used for configuration within the application.
+2.2. **Docker Run Command**: It starts a Docker container using the `mcr.microsoft.com/mssql/server:2022-latest` image with the following configurations:
+   - `-e "ACCEPT_EULA=Y"`: This sets the environment variable `ACCEPT_EULA` to `Y`, indicating acceptance of the End-User License Agreement for the SQL Server image.
+   - `-e "MSSQL_SA_PASSWORD=MyV€ryStr0ngP4ssW0rĐ"`: This sets the environment variable `MSSQL_SA_PASSWORD` to `MyV€ryStr0ngP4ssW0rĐ`, which will be the password for the `sa` (System Administrator) account.
+   - `-p 1433:1433`: This maps port `1433` on the host machine to port `1433` inside the container. Port `1433` is the default port used by SQL Server for client connections.
+   - `--name main_gate_aplr_db`: This sets the name of the container to `main_gate_aplr_db`.
+   - `--hostname main_gate_aplr_db`: This sets the hostname of the container to `main_gate_aplr_db`.
+   - `-v "$(pwd -W)/db/data:/var/opt/mssql/data"`: This mounts the directory `./server/db/data` on the host machine to `/var/opt/mssql/data` inside the container. This is used for persisting the SQL Server data files.
+   - `-v "$(pwd -W)/db/log:/var/opt/mssql/log"`: This mounts the directory `./server/db/log` on the host machine to `/var/opt/mssql/log` inside the container. This is used for persisting the SQL Server log files.
+   - `-v "$(pwd -W)/db/secrets:/var/opt/mssql/secrets"`: This mounts the directory `./server/db/secrets` on the host machine to `/var/opt/mssql/secrets` inside the container. This is used for providing any required secrets or sensitive configuration files.
+   - `-d`: This runs the container in detached mode, meaning it will run in the background.
+   - `mcr.microsoft.com/mssql/server:2022-latest`: This specifies the Docker image to be used for creating the container, which is the official Microsoft SQL Server 2022 image from Microsoft Container Registry.
+
+#set up the DB server and eviornment variables 
+
+I'm gonna be give you a brief summary on all of them
+#FILE ENVIORNMENT VARIABLES(.env file)
+
+DEBUG=True (running in a debug mode which shows the camera in real time)
+
+WS_PORT=8765 (port of your websocket server)
+RTSP_CAPTURE_CONFIG="./test.mp4" 
+(RTS capture config you probably want to use this one with username password IP port and endpoint however for the purpose of testing we are going to use the test.mp4 provided)
+
+# RTSP_CAPTURE_CONFIG="rtsp://{username}:{password}@{ip}:{port_probably_554}/Streaming/channels/1/"
+PURE_YOLO_MODEL_PATH="../ai/resources/yolov8n.pt" (Path for car detection yolo model)
+LICENSE_PLATE_YOLO_MODEL_PATH="../ai/resources/tdiblik_lp_finetuned_yolov8m.pt" 
+(Path for car LP detection yolo model)
+
+DB_ENABLED=True
+DB_SERVER=localhost
+DB_PORT=1433
+DB_NAME=lpdb
+DB_USER=SA
+DB_PASSWORD=MyV€ryStr0ngP4ssW0rĐ
+(these five settings configure where you want to save a recognized license plates into the database when enabled this will save the car the cropped car image and the cropped license plate image into the results path)
+
+<
+RESULTS_PATH="./results" (results path)
+
+SHOULD_SEND_SAME_RESULTS=True 
+(when we are checking the IP camera we can recognize the car multiple times if we've already recognized it in the five minutes beforehand we won't send the car again however if we have not recognized the car yet we will send it to the client)
+
+# Custom tweaks, you probably want defaults
+SHOULD_TRY_LP_CROP=False
+MINIMUM_NUMBER_OF_CHARS_FOR_MATCH=4
+NUMBER_OF_VALIDATION_ROUNDS=3
+NUMBER_OF_OCCURRENCES_TO_BE_VALID=2
+
+SKIP_BEFORE_Y_MAX=250 # you probably want to tinker with this value. Make sure to read the docs about it, to provide A LOT better resultspo
+(skip before y Max for example our car can be too far and we can already tell that we won't be able to read the license plate because of that we can skip these images)
+
+
+
+3.last part is the aforementioned client 
+# client loading
+1.Go into ./client
+2.Make sure variable WEBSOCKET_URL is set up correctly inside ./client/src/main.rs based on your server's .env 
+3.Run cargo r
+
+# STARTING THE SERVER
+
+we can go ahead and start the server right now you can see the inference working the first time the car gets matched it will take a while because we need the Tesseract server to start so at the moment we have the server
+working so we can go ahead and start the client so either a you use something demo client that you can use go back into your project open it in a code editor make sure that this variable is set up correctly this should be your wsport environment variable and run cargo r.
+as you can see the websocket status is connected.
+
+## Training Your Own Model.
+
+1.go into /ai
+2.execute this on bash PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512 (on Windows)
+3.RUN python prepare.py (now prepare your datasets)
+4.open this file train.py and configure which pre-trained model you want to use. IN VSCODE and change batches epochs according to what you get best results with.
+5.python train.py
+
+the process of training will take some
+
+time and after you're done training the result
+
+will be inside runs/detect/trained/weights
+
+you probably want to use the best.pt
+
+

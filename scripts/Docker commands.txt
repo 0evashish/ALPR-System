@@ -1,0 +1,71 @@
+# db commands
+
+#Start the websocket and matching server
+0.0 Go into ./server
+0.5 Copy .env.development to .env
+
+# creating the docker container 
+1. docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=MyV€ryStr0ngP4ssW0rĐ" \
+ -p 1433:1433 --name main_gate_aplr_db --hostname main_gate_aplr_db \
+ -v "$(pwd -W)/db/data:/var/opt/mssql/data" \
+ -v "$(pwd -W)/db/log:/var/opt/mssql/log" \
+ -v "$(pwd -W)/db/secrets:/var/opt/mssql/secrets" \
+ -d mcr.microsoft.com/mssql/server:2022-latest
+
+2. winpty docker exec -it main_gate_aplr_db "bash"
+3. export QUERY_TO_EXECUTE="if not exists(select * from sys.databases where name = 'lpdb') begin create database lpdb end
+go
+use lpdb
+
+if not exists(select 1 from sys.tables where name = 'main_gate_alpr_license_plates' and type = 'U') begin
+    create table main_gate_alpr_license_plates (
+        -- filled out by the server
+        id uniqueidentifier primary key,
+        license_plate nvarchar(10) not null,
+        captured_at datetime not null,
+
+        -- filled out by the user
+        license_plate_corrected nvarchar(10),
+        visitor_name nvarchar(50),
+        visitor_company_name nvarchar(50),
+        visitor_receiver_name nvarchar(50),
+        visit_reason nvarchar(200),
+        soft_deleted bit not null default 0,
+        drove_away_at datetime,
+    ) 
+end
+go"
+
+
+4. /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "MyV€ryStr0ngP4ssW0rĐ" -Q "$QUERY_TO_EXECUTE"
+
+
+#(Optional) I'll do later
+Automate the startup process (optional, recommended)
+Create a file named main-gate-alpr-server.service inside /etc/systemd/system
+Copy contents of the ./server/main-gate-alpr-server.example.service into main-gate-alpr-server.service and make sure to fill in the <<usr>> in the process.
+sudo systemctl daemon-reload
+sudo systemctl enable main-gate-alpr-server.service
+sudo systemctl restart main-gate-alpr-server.service
+sudo systemctl status main-gate-alpr-server.service (optional, make sure the process is running)
+sudo journalctl -u main-gate-alpr-server.service (optional, see logs)
+python server.py
+
+
+Explaination of docker commands 
+
+This script performs several actions in the context of a Docker container running Microsoft SQL Server 2022:
+
+1. **Copying `.env` file**: It copies the `.env.development` file to `.env`. This likely contains environment variables used for configuration within the application.
+
+2. **Docker Run Command**: It starts a Docker container using the `mcr.microsoft.com/mssql/server:2022-latest` image with the following configurations:
+   - `-e "ACCEPT_EULA=Y"`: This sets the environment variable `ACCEPT_EULA` to `Y`, indicating acceptance of the End-User License Agreement for the SQL Server image.
+   - `-e "MSSQL_SA_PASSWORD=MyV€ryStr0ngP4ssW0rĐ"`: This sets the environment variable `MSSQL_SA_PASSWORD` to `MyV€ryStr0ngP4ssW0rĐ`, which will be the password for the `sa` (System Administrator) account.
+   - `-p 1433:1433`: This maps port `1433` on the host machine to port `1433` inside the container. Port `1433` is the default port used by SQL Server for client connections.
+   - `--name main_gate_aplr_db`: This sets the name of the container to `main_gate_aplr_db`.
+   - `--hostname main_gate_aplr_db`: This sets the hostname of the container to `main_gate_aplr_db`.
+   - `-v "$(pwd -W)/db/data:/var/opt/mssql/data"`: This mounts the directory `./server/db/data` on the host machine to `/var/opt/mssql/data` inside the container. This is used for persisting the SQL Server data files.
+   - `-v "$(pwd -W)/db/log:/var/opt/mssql/log"`: This mounts the directory `./server/db/log` on the host machine to `/var/opt/mssql/log` inside the container. This is used for persisting the SQL Server log files.
+   - `-v "$(pwd -W)/db/secrets:/var/opt/mssql/secrets"`: This mounts the directory `./server/db/secrets` on the host machine to `/var/opt/mssql/secrets` inside the container. This is used for providing any required secrets or sensitive configuration files.
+   - `-d`: This runs the container in detached mode, meaning it will run in the background.
+   - `mcr.microsoft.com/mssql/server:2022-latest`: This specifies the Docker image to be used for creating the container, which is the official Microsoft SQL Server 2022 image from Microsoft Container Registry.
